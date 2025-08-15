@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: go-app-liveness
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: go-app-liveness
+  template:
+    metadata:
+      labels:
+        app: go-app-liveness
+    spec:
+      containers:
+        - name: go-app
+          image: golang:1.21
+          ports:
+            - containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10

@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: go-app-cron
+spec:
+  schedule: "0 0 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: go-app
+              image: golang:1.21
+              args: ["echo", "Running daily task"]
+          restartPolicy: OnFailure

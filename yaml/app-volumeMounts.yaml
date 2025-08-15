@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: go-app-volume
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: go-app-volume
+  template:
+    metadata:
+      labels:
+        app: go-app-volume
+    spec:
+      containers:
+        - name: go-app
+          image: golang:1.21
+          volumeMounts:
+            - name: config-volume
+              mountPath: /app/config
+      volumes:
+        - name: config-volume
+          configMap:
+            name: go-app-config

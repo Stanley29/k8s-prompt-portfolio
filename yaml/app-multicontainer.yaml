@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: go-app-multicontainer
+spec:
+  containers:
+    - name: go-app
+      image: golang:1.21
+      volumeMounts:
+        - name: shared-data
+          mountPath: /data
+    - name: sidecar
+      image: busybox
+      command: ["sh", "-c", "echo Hello from sidecar > /data/message.txt"]
+      volumeMounts:
+        - name: shared-data
+          mountPath: /data
+  volumes:
+    - name: shared-data
+      emptyDir: {}
